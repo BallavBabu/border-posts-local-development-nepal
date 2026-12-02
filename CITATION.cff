@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you refer to this work, please cite it as below."
+title: "Where do the gains from a border post go? Freight rerouting, local economic activity and national incidence at Nepal's Birgunj gateway"
+type: software
+authors:
+  - family-names: Bhusal
+    given-names: Lila Ballav
+    affiliation: Yokohama National University
+    orcid: "https://orcid.org/0000-0002-8934-8841"
+date-released: 2026-12-02
+version: "0.1.0"
+repository-code: "https://github.com/BallavBabu/border-posts-local-development-nepal"
+license: MIT
+keywords:
+  - border infrastructure
+  - trade facilitation
+  - night-time lights
+  - economic census
+  - input-output analysis
+  - Nepal
