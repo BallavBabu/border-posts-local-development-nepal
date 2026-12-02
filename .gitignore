@@ -1,0 +1,6 @@
+# restricted or large inputs
+data/external/
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
