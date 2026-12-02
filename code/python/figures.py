@@ -192,7 +192,7 @@ def fig1():
     leg = legend_under(fig, [ax], h, ncol=4, cx=_centre(ax)[0], handlelength=1.2)
     note_under(fig, leg, 0.02,
                'Note: Numbers are ward IDs. Small core wards are unlabelled and northern rural wards are cropped. A ward lies on a route when at least\n'
-               '5 route points sampled about 200 m apart fall inside it. Source: Ward boundaries and roads from OpenStreetMap (© OpenStreetMap\n'
+               '5 points of the sampled route line fall inside it. Source: Ward boundaries and roads from OpenStreetMap (© OpenStreetMap\n'
                'contributors, ODbL). Terminal locations verified by the author.')
     save(fig, 'fig1_ward_route_groups.png')
 
