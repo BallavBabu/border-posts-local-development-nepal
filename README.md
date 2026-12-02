@@ -72,19 +72,31 @@ At Biratnagar the terminal core brightens at the January 2020 opening, while the
 
 Under a one-day saving for 30% of non-petroleum imports, import-intensive manufacturing gains most and trade services least. About a quarter of the manufacturing price fall reaches producers through domestic suppliers.
 
-## Data
+## Data sources
 
-| Source | Use | Access |
+| Source | Use in this project | Link |
 |---|---|---|
-| NASA Black Marble VNP46A2 (daily) | Terminal timing | Public, Google Earth Engine |
-| VIIRS DNB monthly composites (VCMSLCFG, VCMCFG) | Distance-ring radiance | Public, Google Earth Engine |
-| Google Open Buildings 2.5D Temporal | Building counts on a 500 m grid | Public, Google Earth Engine |
-| National Statistics Office, National Economic Census, Parsa ward tables | Establishments and persons engaged by ward | Public tables, not redistributed here |
-| OpenStreetMap | Ward boundaries, roads, terminal locations | ODbL |
-| Asian Development Bank, Nepal input-output tables | Price model | Public |
-| Hummels and Schaur (2013) replication files | Value of time in transit | openICPSR 112686 |
+| NASA Black Marble VNP46A2, daily gap-filled nighttime lights, 500 m (Román et al. 2018) | Terminal timing, quality flags 0 and 1 kept separate | [Earth Engine catalog](https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2) · [doi:10.5067/VIIRS/VNP46A2.002](https://doi.org/10.5067/VIIRS/VNP46A2.002) |
+| VIIRS DNB monthly composites, stray-light corrected (VCMSLCFG) and uncorrected (VCMCFG), Earth Observation Group, Colorado School of Mines | Distance-ring radiance, 2014 to 2026 | [VCMSLCFG](https://developers.google.com/earth-engine/datasets/catalog/NOAA_VIIRS_DNB_MONTHLY_V1_VCMSLCFG) · [VCMCFG](https://developers.google.com/earth-engine/datasets/catalog/NOAA_VIIRS_DNB_MONTHLY_V1_VCMCFG) · [EOG](https://eogdata.mines.edu/products/vnl/) |
+| Google Open Buildings 2.5D Temporal V1 (Sirko et al. 2023) | Building counts on a 500 m grid, 2016 to 2023 | [Earth Engine catalog](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings-temporal_v1) · [arXiv:2310.11622](https://arxiv.org/abs/2310.11622) |
+| National Statistics Office (formerly Central Bureau of Statistics), National Economic Census 2018, and the second census district tables (preliminary) | Establishments and persons engaged by ward, Parsa district | [NEC 2018 catalogue](https://microdata.nsonepal.gov.np/index.php/catalog/92) · [NSO](https://nsonepal.gov.np) |
+| Asian Development Bank, Nepal input-output tables (35 sectors, current US$) and ADB MRIO tables | Leontief cost-push price model | [Nepal input-output indicators](https://data.adb.org/node/808) · [ADB MRIO](https://kidb.adb.org/globalization/current) |
+| Hummels and Schaur (2013), *Time as a Trade Barrier*, replication files | Ad valorem value of a day in transit | [openICPSR 112686](https://doi.org/10.3886/E112686V1) |
+| Department of Customs, Nepal, Foreign Trade Statistics | Customs-office and petroleum import shares for calibration | [customs.gov.np](https://www.customs.gov.np) |
+| OpenStreetMap | Ward boundaries, roads, terminal locations | [© OpenStreetMap contributors, ODbL](https://www.openstreetmap.org/copyright) |
+| geoBoundaries ADM0 (Runfola et al. 2020) | Nepal boundary in Figure 0 | [geoboundaries.org](https://www.geoboundaries.org) |
 
-Details are in [data/README.md](data/README.md).
+Processing is done in Google Earth Engine and Python. File-level details and how to obtain inputs that are not redistributed are in [data/README.md](data/README.md).
+
+### Data references
+
+Hummels, D. L. and Schaur, G. (2013). Time as a trade barrier. *American Economic Review* 103(7), 2935–2959.
+
+Román, M. O. et al. (2018). NASA's Black Marble nighttime lights product suite. *Remote Sensing of Environment* 210, 113–143. https://doi.org/10.1016/j.rse.2018.03.017
+
+Runfola, D. et al. (2020). geoBoundaries. A global database of political administrative boundaries. *PLoS ONE* 15(4), e0231866.
+
+Sirko, W. et al. (2023). High-resolution building and road detection from Sentinel-2. arXiv:2310.11622.
 
 ## Repository structure
 
