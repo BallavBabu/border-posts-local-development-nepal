@@ -34,7 +34,7 @@ The comparison set covers 2 other main gateways, 8 minor border crossings and 10
 
 **Terminal timing.** Daily NASA Black Marble radiance dates when each terminal lit up, with quality flags kept separate. A single-break search compares the satellite date with the opening record.
 
-**Local activity by freight approach.** Birgunj's 32 wards are assigned to the old route, the new route or neither from OpenStreetMap road geometry. Outcomes are establishments and persons engaged from two rounds of the National Economic Census (2018 and 2025) and building counts from Google Open Buildings Temporal. Inference uses exact permutation over ward sets and distance-adjusted comparisons.
+**Local activity by freight approach.** Birgunj's 32 wards are assigned to the old route, the new route or neither from OpenStreetMap road geometry. Outcomes are establishments and persons engaged from two rounds of the National Economic Census (enumerated April to June 2018 and April to June 2026, the second still preliminary) and building counts from Google Open Buildings Temporal. Inference uses exact permutation over ward sets and distance-adjusted comparisons.
 
 **Surrounding light as a measurement check.** Monthly VIIRS radiance in distance rings around each terminal is compared with 20 untreated crossings and inland towns, using synthetic difference-in-differences (Arkhangelsky et al. 2021) with placebo-in-space inference and test-inversion confidence sets (Firpo and Possebom 2018).
 
@@ -58,7 +58,7 @@ Radiance at the new terminal rises in late March 2018, about two weeks before th
 
 ![Ward growth against distance from the old gate](figures/fig3_ward_growth_by_distance.png)
 
-Establishments and persons engaged grew across Birgunj between the 2018 and 2025 census rounds. Establishment growth rises with distance from the old centre, and new-route wards do not stand apart from other wards at similar distances in the preliminary comparison.
+Establishments and persons engaged grew across Birgunj between the 2018 and 2026 census rounds. Establishment growth rises with distance from the old centre, and new-route wards do not stand apart from other wards at similar distances in the preliminary comparison.
 
 ### Timing at a second terminal
 
@@ -124,7 +124,7 @@ python3 code/python/figures.py        # needs the inputs listed in data/README.m
 
 ## Status
 
-Analysis is ongoing. Planned extensions are gate-level freight records as a first stage, a demolition-adjusted census comparison after the 2025 road widening, and re-centred terminal rings for Biratnagar and Nepalgunj.
+Analysis is ongoing. Planned extensions are gate-level freight records as a first stage, a demolition-adjusted census comparison for the 2025 to 2026 road widening, and re-centred terminal rings for Biratnagar and Nepalgunj.
 
 ## Citation
 
