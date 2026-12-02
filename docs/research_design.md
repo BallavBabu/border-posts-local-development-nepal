@@ -17,7 +17,7 @@ Evaluations of a single facility usually measure outcomes in a radius around the
 
 **Ward groups from road geometry.** Routes are traced from OpenStreetMap roads between each gate and the NH41 junction at Parwanipur. A ward is on a route when at least 5 points of the sampled route line fall inside it. A 250 m buffer rule is the sensitivity check. Census totals for some wards had been viewed before the grouping was fixed, so results are also reported under rules that use distance alone. Dated route lines and the sampling code are being documented for release.
 
-**Baseline before freight moved.** The 2018 census round was enumerated within days of the inauguration, before most freight moved to the new terminal.
+**Baseline before freight moved.** The 2018 census round (reference date 14 April 2018) was enumerated within days of the inauguration, before most freight moved to the new terminal.
 
 **Inference with few units.** The ward comparison uses exact permutation over all sets of wards of the same size and leave-one-ward-out checks. The light comparison uses synthetic difference-in-differences, a demeaned synthetic control (Ferman and Pinto 2021) and placebo-in-space confidence sets.
 
@@ -29,10 +29,10 @@ Evaluations of a single facility usually measure outcomes in a radius around the
 |---|---|
 | Facility lighting inside the catchment | Terminal core and surrounding rings estimated separately, terminal coordinates verified |
 | Municipal LED streetlight programme, 2021 to 2022 | Dated from local records, windows reported separately |
-| Main Road widening and demolitions, 2025 | Demolition-adjusted census comparison planned |
+| Main Road widening and demolitions, July 2025 and April to September 2026, overlapping census fieldwork | Demolition-adjusted census comparison planned |
 | Staged freight adoption | Windows before and after majority adoption |
 | Provincial capital designation at Biratnagar, 2019 | Terminal and town centre dated separately |
-| Preliminary 2025 census figures | Reported as preliminary, to be updated with final tables |
+| Preliminary second-round census figures (enumerated 2026) | Reported as preliminary, to be updated with final tables |
 | Calibrated incidence | Scenario grid over uptake, days saved and value of time, with a zero-saving case |
 
 ## References
