@@ -34,7 +34,7 @@ The comparison set covers 2 other main gateways, 8 minor border crossings and 10
 
 **Terminal timing.** Daily NASA Black Marble radiance dates when each terminal lit up, with quality flags kept separate. A single-break search compares the satellite date with the opening record.
 
-**Local activity by freight approach.** Birgunj's 32 wards are assigned to the old route, the new route or neither from OpenStreetMap roads, before outcomes are compared. Outcomes are establishments and persons engaged from two rounds of the National Economic Census (2018 and 2025) and building counts from Google Open Buildings Temporal. Inference uses exact permutation over ward sets and distance-adjusted comparisons.
+**Local activity by freight approach.** Birgunj's 32 wards are assigned to the old route, the new route or neither from OpenStreetMap road geometry. Outcomes are establishments and persons engaged from two rounds of the National Economic Census (2018 and 2025) and building counts from Google Open Buildings Temporal. Inference uses exact permutation over ward sets and distance-adjusted comparisons.
 
 **Surrounding light as a measurement check.** Monthly VIIRS radiance in distance rings around each terminal is compared with 20 untreated crossings and inland towns, using synthetic difference-in-differences (Arkhangelsky et al. 2021) with placebo-in-space inference and test-inversion confidence sets (Firpo and Possebom 2018).
 
@@ -46,7 +46,7 @@ The comparison set covers 2 other main gateways, 8 minor border crossings and 10
 
 ![Birgunj wards grouped by freight approach](figures/fig1_ward_route_groups.png)
 
-Five wards lie on the new route from the ICP to the national highway, 10 lie on the old Main Road route and 16 lie on neither. The grouping is geometric and fixed before outcomes are compared.
+Five wards lie on the new route from the ICP to the national highway, 10 lie on the old Main Road route and 16 lie on neither. The grouping follows road geometry, and alternative rules based on distance alone are part of the robustness checks.
 
 ### Terminal timing at Birgunj
 
