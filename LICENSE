@@ -21,5 +21,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 This license covers the code in code/. Figures and text are (c) the author.
-Files in data/derived/ derive from OpenStreetMap and are available under the
-Open Database License (ODbL).
+The OpenStreetMap-derived ward files are available under the Open Database
+License (ODbL). The simplified geoBoundaries national boundary is attributed
+to geoBoundaries and distributed under CC BY 4.0. See data/README.md for
+file-level attribution.

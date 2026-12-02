@@ -1,30 +1,30 @@
-# Data
+# Map inputs and research data
 
-## Included
+Both example maps can be rebuilt from the four files in `data/derived/`. After installing the packages in `requirements.txt`, run `python code/python/figures.py` from the repository root.
 
-| File | Description |
-|---|---|
-| `derived/birgunj_ward_polygons_osm_simplified.geojson` | Birgunj Metropolitan City wards 1 to 32 from OpenStreetMap relations, simplified with Douglas–Peucker (0.0004°) |
-| `derived/birgunj_ward_route_classification.csv` | Route group per ward (primary rule and 250 m buffer rule), area, centroid and distances to the road ICP and old customs gate |
+| Included file | Source and use |
+| --- | --- |
+| [study_sites.csv](derived/study_sites.csv) | Project locations and site roles for the Nepal map. Coordinates use longitude and latitude in decimal degrees. |
+| [nepal_boundary_geoboundaries_simplified.geojson](derived/nepal_boundary_geoboundaries_simplified.geojson) | Nepal national outline simplified from geoBoundaries ADM0. [geoBoundaries](https://www.geoboundaries.org/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [birgunj_ward_polygons_osm_simplified.geojson](derived/birgunj_ward_polygons_osm_simplified.geojson) | Simplified Birgunj ward boundaries from OpenStreetMap. © OpenStreetMap contributors. [ODbL attribution](https://www.openstreetmap.org/copyright) |
+| [birgunj_ward_route_classification.csv](derived/birgunj_ward_route_classification.csv) | Project classifications of wards by freight approach, based on mapped roads and wards. [Classification and interpretation](../docs/research_design.md) · [OpenStreetMap attribution](https://www.openstreetmap.org/copyright) |
 
-| `derived/study_sites.csv` | Study sites with role (treated ICP, other gateway, minor crossing, inland town, corridor) and coordinates |
-| `derived/nepal_boundary_geoboundaries_simplified.geojson` | Nepal national boundary from geoBoundaries ADM0 (Runfola et al. 2020), simplified with Douglas–Peucker (0.005°), CC BY 4.0 |
+## Inputs for the four additional figures
 
-The ward files derive from OpenStreetMap data (© OpenStreetMap contributors) and are available under the Open Database License (ODbL). The boundary file is redistributed under CC BY 4.0 with attribution to geoBoundaries.
+All six PNGs can be viewed in the [figure gallery](../README.md). The map examples run on a fresh checkout. Rebuilding figures 2 to 5 also requires the corresponding files below in `data/external/`. For example, `python code/python/figures.py 3` selects figure 3.
 
-## Not included
+| Figure | Additional input | What the plot uses |
+| --- | --- | --- |
+| [2. Birgunj daily lights](../figures/fig2_daily_switch_on_birgunj.png) | `blackmarble_daily_verified_terminals_flags.csv` | Birgunj daily radiance at the new and old road gates, from the project’s [Earth Engine export](../code/earth_engine/export_rings_daily_buildings.js). |
+| [3. Birgunj workplace activity](../figures/fig3_ward_growth_by_distance.png) | `birgunj_ward_comparison_2075_2082.csv` | The project extract of district Table 5, with establishments and persons engaged by census round and ward. |
+| [4. Biratnagar daily-light comparison](../figures/fig4_biratnagar_break_timing.png) | `blackmarble_daily_verified_terminals_flags.csv` | A different window from the same export, covering the new and earlier Biratnagar locations and Bhairahawa and Kakarbhitta. The plotting code computes monthly means from same-day log radiance differences. |
+| [5. Sectoral price scenario](../figures/fig5_io_sector_price_falls.png) | `io_price_by_sector_central.csv` and `io_price_by_sector_v3_central.csv` | The author’s intermediate sector tables for the central simulation and alternative time valuations. The public ADB tables supply the underlying flows. |
 
-Place these files in `data/external/` to rebuild the figures.
+## Sources for the wider study
 
-| File | Source | How to obtain |
-|---|---|---|
-| `blackmarble_daily_verified_terminals_flags.csv` | NASA Black Marble VNP46A2 | Run `code/earth_engine/export_rings_daily_buildings.js` in Google Earth Engine |
-| `open_buildings_grid500m_corridors_2016_2023.csv` | Google Open Buildings 2.5D Temporal | Same script |
-| `birgunj_ward_comparison_2075_2082.csv` | National Statistics Office, National Economic Census, Parsa district ward tables (Table 5) | Published district tables; ward rows transcribed by the author |
-| `io_price_by_sector_central.csv`, `io_price_by_sector_v3_central.csv` | Asian Development Bank, Nepal input-output tables; Hummels and Schaur (2013), openICPSR 112686 | Output of the author's price model, whose method is in `code/python/io_cost_push.py` |
-
-Customs transaction records and administrative freight data used elsewhere in the project are not shared.
-
-## Conventions
-
-Census rounds carry Bikram Sambat labels. Round 2075 was enumerated from 14 April to 14 June 2018. Round 2082 was enumerated from April to June 2026, and its district tables are preliminary. Radiance is in nW cm⁻² sr⁻¹. Distance rings are clipped to Nepal's boundary.
+| Measurement | Public source |
+| --- | --- |
+| Establishments and persons engaged by workplace | [Nepal National Economic Census 2018](https://nsonepal.gov.np/content/7451/7451-national-economic-census-2018/) · [Parsa district report, Table 5](https://scoparsa.nsonepal.gov.np/content/30/national-economic-census-2082-report/) |
+| Daily terminal-area radiance and monthly surrounding radiance | [NASA Black Marble VNP46A2](https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2) · [VIIRS monthly VCMCFG](https://developers.google.com/earth-engine/datasets/catalog/NOAA_VIIRS_DNB_MONTHLY_V1_VCMCFG) · [VIIRS monthly VCMSLCFG](https://developers.google.com/earth-engine/datasets/catalog/NOAA_VIIRS_DNB_MONTHLY_V1_VCMSLCFG) |
+| Annual building stock | [Google Open Buildings Temporal](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings-temporal_v1) |
+| Border administration, input-output structure and time costs | [Nepal Customs, Bhansar Smarika 2075](https://nepalindata.com/media/resources/items/17/bBhansar_Smarika_2075_2019-01-31-09-36-06.pdf#page=160) · [ADB input-output tables](https://kidb.adb.org/globalization/current) · [Hummels and Schaur replication data](https://doi.org/10.3886/E112686V1) |

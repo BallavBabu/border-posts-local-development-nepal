@@ -1,14 +1,12 @@
-"""All figures for the repository, one function per figure.
+"""Build the public geography maps or selected preliminary results figures.
 
-Usage
------
-    python3 figures.py            # build every figure
-    python3 figures.py 3          # build Figure 3 only
-
-Inputs are listed in PATHS. Files under data/derived/ ship with the repository. The census,
-Black Marble and input-output files are described in data/README.md and are not redistributed.
+From the repository root:
+    python3 code/python/figures.py             # maps 0 and 1, using included data
+    python3 code/python/figures.py 0 1         # explicit selection
+    python3 code/python/figures.py --all       # all six; requires the external files
+See data/README.md for the external inputs used in figures 2 through 5.
 """
-import sys
+import argparse
 import json
 import pathlib
 import numpy as np
@@ -85,11 +83,11 @@ def save(fig, name):
 
 
 # ---------- data ----------
-def wards_and_panel():
+def wards_and_panel(include_census=False):
     gj = json.load(open(PATHS['wards']))
     wards = {f['properties']['ward']: np.array(f['geometry']['coordinates'][0]) for f in gj['features']}
     d = pd.read_csv(PATHS['groups']).set_index('ward')
-    if PATHS['census'].exists():
+    if include_census:
         c = pd.read_csv(PATHS['census'])
         c = c.pivot_table(index='ward', columns='census', values=['establishments', 'persons_engaged'], aggfunc='sum')
         c.columns = [f'{a[:3]}_{b[:4]}' for a, b in c.columns]
@@ -120,19 +118,19 @@ def fig0():
     ax.fill(ring[:, 0], ring[:, 1], color='#F2F2F2', lw=0, zorder=0)
     ax.plot(ring[:, 0], ring[:, 1], color='0.35', lw=0.7, zorder=1)
     style = {  # role: (label, marker, face, size)
-        'icp': ('Integrated check post, treated (3)', '*', ORANGE, 150),
-        'gateway_other': ('Other main gateway with dry port (2)', 's', BLUE, 38),
-        'minor_crossing': ('Minor border crossing, control (8)', '^', '#56B4E9', 30),
-        'inland': ('Inland town, control (10)', 'o', MID, 22),
-        'birgunj_corridor': ('Birgunj industrial corridor (Pathlaiya)', 'D', 'white', 22),
+        'icp': ('Road check post (3)', '*', ORANGE, 150),
+        'gateway_other': ('Other main gateway (2)', 's', BLUE, 38),
+        'minor_crossing': ('Other border crossing (8)', '^', '#56B4E9', 30),
+        'inland': ('Inland comparison town (10)', 'o', MID, 22),
+        'birgunj_corridor': ('Pathlaiya corridor site (1)', 'D', 'white', 22),
     }
     S['grp'] = np.where(S.role.str.startswith('gateway_icp'), 'icp', S.role)
     for grp, (lab, mk, fc, sz) in style.items():
         s = S[S.grp == grp]
         ax.scatter(s.lon, s.lat, marker=mk, s=sz, c=fc, ec='black' if grp in ('icp', 'birgunj_corridor') else 'white',
                    lw=0.6, zorder=4 if grp == 'icp' else 3, label=lab)
-    names = {'birgunj': ('Birgunj ICP\n(April 2018)', (-9, 0), 'right'), 'biratnagar': ('Biratnagar ICP\n(January 2020)', (0, -10), 'center'),
-             'nepalgunj': ('Nepalgunj ICP\n(May 2024)', (0, -16), 'center'), 'bhairahawa': ('Bhairahawa', (0, -9), 'center'),
+    names = {'birgunj_icp': ('Birgunj ICP\n(April 2018)', (-9, 0), 'right'), 'biratnagar_icp': ('Biratnagar ICP\n(January 2020)', (0, -10), 'center'),
+             'nepalgunj_icp': ('Nepalgunj ICP\n(May 2024)', (0, -16), 'center'), 'bhairahawa': ('Bhairahawa', (0, -9), 'center'),
              'kakarbhitta': ('Kakarbhitta', (6, 6), 'left')}
     for site, (t, off, ha) in names.items():
         r = S[S.site == site].iloc[0]
@@ -146,16 +144,16 @@ def fig0():
     ax.text(80.3 + 50 * km, 26.80, '100 km', ha='center', va='bottom', fontsize=7)
     ax.annotate('N', xy=(80.45, 27.55), xytext=(80.45, 27.15), ha='center', va='center', fontsize=8, fontweight='bold',
                 arrowprops=dict(arrowstyle='-|>', lw=0.8, color='black'))
-    ax.set_xlim(79.9, 88.4); ax.set_ylim(25.95, 30.55); ax.set_aspect(1 / np.cos(np.radians(28.2)))
+    ax.set_xlim(79.9, 89.12); ax.set_ylim(25.68, 30.60); ax.set_aspect(1 / np.cos(np.radians(28.2)))
     ax.set_xlabel('Longitude (°E)'); ax.set_ylabel('Latitude (°N)')
     ax.apply_aspect()
-    title_over(fig, ax, "Study sites along Nepal's southern border")
+    title_over(fig, ax, "Freight gateways and comparison sites in Nepal")
     h, l = ax.get_legend_handles_labels()
     leg = legend_under(fig, [ax], h, ncol=3, cx=_centre(ax)[0], scatterpoints=1)
     note_under(fig, leg, 0.02,
-               'Note: Data by site type. Every site shown has monthly VIIRS radiance in five distance rings, 2014 to 2026. The five main gateways have daily Black Marble\n'
-               'radiance around each opening. Birgunj also has ward census counts (2018, 2026) and a 500 m building grid (2016 to 2023).\n'
-               'Source: Boundary from geoBoundaries (Runfola et al. 2020, CC BY 4.0). Site coordinates from OpenStreetMap and verified terminal locations.')
+               'Stars mark road integrated check posts (ICPs). Monthly satellite coverage spans the study sites. Daily series cover selected gateway windows.\n'
+               'Birgunj also has ward-level economic census counts. Building estimates are available for selected corridors.\n'
+               'Boundary: geoBoundaries (CC BY 4.0). Locations: study coordinates and © OpenStreetMap contributors (ODbL).')
     save(fig, 'fig0_study_sites_nepal.png')
 
 
@@ -166,11 +164,11 @@ def fig1():
     fig.subplots_adjust(left=0.08, right=0.98, top=0.92, bottom=0.12)
     for k, r in wards.items():
         g = d.loc[k, 'route_primary']
-        ax.add_patch(Polygon(r, closed=True, fc=GROUP_COL[g], ec='white', lw=0.7))
+        polygon = Polygon(r, closed=True, fc=GROUP_COL[g], ec='white', lw=0.7)
+        ax.add_patch(polygon)
         if d.loc[k, 'area_km2'] >= 0.9:
-            rr = r[:-1]; m = rr[:, 1] <= 27.10
-            cx, cy = (rr[m] if m.sum() > 2 else rr).mean(0)
-            if 84.817 < cx < 84.943 and 26.987 < cy < 27.097:
+            cx, cy = d.loc[k, ['centroid_lon', 'centroid_lat']]
+            if 84.817 < cx < 84.943 and 26.987 < cy < 27.097 and polygon.get_path().contains_point((cx, cy)):
                 ax.text(cx, cy, str(k), ha='center', va='center', fontsize=7,
                         color='white' if g != 'other' else '0.25', clip_on=True)
     marks = {'Road ICP (opened April 2018)': (84.842770, 27.016610, '^'), 'Sirsiya rail dry port': (84.849889, 27.020028, 's'),
@@ -186,14 +184,13 @@ def fig1():
     ax.set_xlabel('Longitude (°E)'); ax.set_ylabel('Latitude (°N)')
     ax.apply_aspect()
     title_over(fig, ax, 'Birgunj wards grouped by freight approach')
-    h = [Patch(fc=ORANGE, label='New freight route (5 wards)'), Patch(fc=BLUE, label='Old freight route (10 wards)'),
-         Patch(fc=PINK, label='Both routes (1 ward)'), Patch(fc=LIGHT, label='Other wards (16)')]
+    h = [Patch(fc=ORANGE, label='New approach (5 wards)'), Patch(fc=BLUE, label='Old approach (10 wards)'),
+         Patch(fc=PINK, label='Both approaches (1 ward)'), Patch(fc=LIGHT, label='Other wards (16)')]
     h += [Line2D([], [], ls='', marker=mk, mfc='black', mec='white', ms=6.5, label=n) for n, (x, y, mk) in marks.items()]
     leg = legend_under(fig, [ax], h, ncol=4, cx=_centre(ax)[0], handlelength=1.2)
     note_under(fig, leg, 0.02,
-               'Note: Numbers are ward IDs. Small core wards are unlabelled and northern rural wards are cropped. A ward lies on a route when at least\n'
-               '5 points of the sampled route line fall inside it. Source: Ward boundaries and roads from OpenStreetMap (© OpenStreetMap\n'
-               'contributors, ODbL). Terminal locations verified by the author.')
+               'Colours identify wards in the saved study groups. Numbers identify selected wards. The map shows the southern part of the municipality.\n'
+               'Ward boundaries: © OpenStreetMap contributors (ODbL). Terminal and junction markers: study location data.')
     save(fig, 'fig1_ward_route_groups.png')
 
 
@@ -228,7 +225,7 @@ def fig2():
 
 # ---------- Figure 3 ----------
 def fig3():
-    wards, d = wards_and_panel()
+    wards, d = wards_and_panel(include_census=True)
     fig, axs = plt.subplots(1, 2, figsize=(W, 3.3))
     fig.subplots_adjust(left=0.08, right=0.98, top=0.88, bottom=0.25, wspace=0.32)
     lab = {'other': 'Other wards', 'old': 'Old route', 'new': 'New route', 'both': 'Both routes'}
@@ -258,11 +255,13 @@ def fig4():
     fig, ax = plt.subplots(figsize=(W, 3.1))
     fig.subplots_adjust(left=0.10, right=0.98, top=0.88, bottom=0.22)
     h = []
-    for site, c, lab in [('biratnagar_icp', ORANGE, 'ICP terminal, 0 to 1.5 km'), ('biratnagar', '0.40', 'Old town centre, 0 to 1.5 km')]:
+    for site, c, lab in [('biratnagar_icp', ORANGE, 'ICP terminal, 0 to 1.5 km'), ('biratnagar', '0.40', 'Dry-port reference, 0 to 1.5 km')]:
         dd = (np.log(P[site]) - ctrl).dropna()
         m = dd.groupby(dd.index.to_period('M')).agg(['mean', 'count'])
-        m = m[m['count'] >= 3]['mean']; m.index = m.index.to_timestamp() + pd.Timedelta(days=14)
-        full = m.reindex(pd.date_range(m.index.min(), m.index.max(), freq='MS') + pd.Timedelta(days=14))
+        m = m.loc[m['count'] >= 3, 'mean']
+        full = m.reindex(pd.period_range(m.index.min(), m.index.max(), freq='M'))
+        m.index = m.index.to_timestamp() + pd.Timedelta(days=14)
+        full.index = full.index.to_timestamp() + pd.Timedelta(days=14)
         ax.plot(full.index, full.values, '-', lw=1.3, color=c)
         ax.plot(m.index, m.values, 'o', ms=3.6, color=c, mec='white', mew=0.5)
         h += [Line2D([], [], color=c, lw=1.3, marker='o', ms=3.6, mec='white', label=lab)]
@@ -272,11 +271,11 @@ def fig4():
     ax.axhline(0, color='0.7', lw=0.5)
     ax.set_ylabel('Log radiance relative to\ncontrol gateways'); ax.set_ylim(-0.65, 1.55)
     ax.xaxis.set_major_formatter(mdates.DateFormatter('%b\n%Y'))
-    title_over(fig, ax, 'Biratnagar terminal and town centre relative to control gateways, 2018 to 2020')
+    title_over(fig, ax, 'Biratnagar road terminal and dry-port reference, 2018 to 2020')
     leg = legend_under(fig, [ax], h, ncol=2, cx=_centre(ax)[0])
     note_under(fig, leg, 0.02,
-               'Note: Daily log radiance within 1.5 km of each point minus the same-day mean for the Bhairahawa and Kakarbhitta cores, averaged by\n'
-               'month (months with at least 3 valid days, quality flags 0 and 1). Lines break across missing months. Source: NASA Black Marble VNP46A2.')
+               'Daily log radiance within 1.5 km of each point is compared with the same-day mean at the available Bhairahawa and Kakarbhitta sites.\n'
+               'Monthly means require at least three matched days. Quality flags 0 and 1 are included. Source: NASA Black Marble VNP46A2.')
     save(fig, 'fig4_biratnagar_break_timing.png')
 
 
@@ -325,6 +324,26 @@ def fig5():
 
 FIGURES = {0: fig0, 1: fig1, 2: fig2, 3: fig3, 4: fig4, 5: fig5}
 
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('numbers', metavar='N', nargs='*', type=int, help='figure numbers from 0 to 5')
+    parser.add_argument('--all', action='store_true', help='generate all six figures')
+    args = parser.parse_args()
+    if args.all and args.numbers:
+        parser.error('Choose either --all or individual figure numbers.')
+    selected = list(FIGURES) if args.all else (args.numbers or [0, 1])
+    if any(number not in FIGURES for number in selected):
+        parser.error('Available figure numbers are 0, 1, 2, 3, 4 and 5.')
+
+    external = {2: ['blackmarble'], 3: ['census'], 4: ['blackmarble'], 5: ['io_central', 'io_bounds']}
+    required = {PATHS[key] for number in selected for key in external.get(number, [])}
+    missing = sorted(path.relative_to(ROOT) for path in required if not path.is_file())
+    if missing:
+        names = '\n'.join(f'  {path}' for path in missing)
+        parser.error(f'Missing external figure inputs:\n{names}\nSee data/README.md, or run without arguments for the two public maps.')
+    for number in selected:
+        FIGURES[number]()
+
+
 if __name__ == '__main__':
-    for n in ([int(a) for a in sys.argv[1:]] or FIGURES):
-        FIGURES[n]()
+    main()

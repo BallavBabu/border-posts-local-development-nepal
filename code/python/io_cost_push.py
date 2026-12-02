@@ -12,9 +12,9 @@ in final demand.
 
 Shock used in the project
 -------------------------
-tau_j = s * d * v for imported goods j (petroleum excluded), where s is the share of imports routed
-through the treated gateway, d the days saved and v the ad valorem value of a day (Hummels and
-Schaur 2013). Results are conditional scenarios for given (s, d, v), not realised effects.
+For a saving, tau_j = -s * d * v for affected imported goods, with zero for petroleum.
+Here s is the affected share, d is days saved, and v is the positive ad valorem cost per day
+(Hummels and Schaur 2013). A negative dp denotes a simulated producer-price decrease.
 """
 import numpy as np
 
@@ -29,7 +29,7 @@ def coefficients(Z_dom, Z_imp, x):
 def price_change(A, M, tau):
     """Producer price change by industry (same units as tau) and its direct part."""
     direct = tau @ M
-    total = direct @ np.linalg.inv(np.eye(A.shape[0]) - A)
+    total = np.linalg.solve((np.eye(A.shape[0]) - A).T, direct)
     return total, direct
 
 
@@ -40,8 +40,8 @@ def household_price_change(dp, tau, f_dom, f_imp):
 
 
 def import_cost_saving(tau, Z_imp, F_imp):
-    """Saving on imported intermediate and final purchases, in the table's currency units."""
-    return tau @ Z_imp.sum(1) + tau @ F_imp.sum(1)
+    """Positive expenditure saving for a fall in import prices, holding quantities fixed."""
+    return -(tau @ Z_imp.sum(1) + tau @ F_imp.sum(1))
 
 
 if __name__ == '__main__':

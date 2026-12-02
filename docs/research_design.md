@@ -1,52 +1,23 @@
 # Research design
 
-## Motivation
+The project asks whether establishments and work became more concentrated along the new freight approach when Nepal opened a road terminal at Birgunj. The gateway already connected Nepal to India and to overseas markets through Indian ports. Within Birgunj, the old road customs point, the new road terminal and the Sirsiya rail dry port occupy different sites. [World Bank, Nepal trade corridors](https://documents1.worldbank.org/curated/en/814981592100022780/pdf/Nepal-Strategic-Road-Connectivity-and-Trade-Improvement-Project.pdf#page=20)
 
-Each day of delay before shipment reduces trade by more than 1% (Djankov, Freund and Pham 2010), and a day in transit is worth 0.6 to 2.1% of a good's value (Hummels and Schaur 2013). For landlocked countries the unpredictability of transit drives much of this cost (Marteau, Arvis and Raballand 2007). Border posts are a common response, and they are often justified by the development they are expected to bring to the gateway town.
+The [six figures](../README.md) cover the study geography, local workplace counts, light near individual terminals and a sectoral price scenario.
 
-Evaluations of a single facility usually measure outcomes in a radius around the gate. That radius contains the facility, which is a large lit and built object, along with the surrounding town and its own public works. The gain from lower border time also reaches every importer and every user of imported inputs, wherever they are located. Transport research finds that infrastructure often reorganises activity across places rather than adding to it (Redding and Turner 2015). This project measures each of these parts separately for one gateway.
+## Measuring local business activity
 
-## Estimands
+Two economic census rounds record establishments and persons engaged at their workplaces across Birgunj’s 32 wards. The first round’s reference date was 14 April 2018, one week after the new terminal’s inauguration. The 2082 round was enumerated in 2026, and its Parsa district tables are preliminary. Persons engaged include working owners and family workers. The two rounds measure changes in ward totals. Following individual businesses would require linked establishment records. [2018 census methodology](https://giwmscdnone.gov.np/media/app/public/36/posts/1693982597_94.pdf#page=52) · [Parsa district report, Table 5](https://scoparsa.nsonepal.gov.np/content/30/national-economic-census-2082-report/) · [Second-round questionnaire](https://ec.nsonepal.gov.np/directives/questionnaire2025.pdf)
 
-1. **Timing.** The date the terminal began operating, from daily radiance, compared with the administrative opening.
-2. **Reallocation within the gateway.** The change in the new-route share of Birgunj's establishments and persons engaged between census rounds, compared with the old route and other wards.
-3. **Net local change.** Surrounding activity relative to untreated crossings and inland towns.
-4. **National incidence.** Price and cost changes by industry and final use for stated scenarios of uptake, days saved and value of time.
+The ward map shows the project’s classification along the new approach, the old approach, both or neither. Some census rows had been inspected before the classification was fixed. The published map can be rebuilt from the saved labels. Independent reconstruction of those labels would require dated road lines and the route-sampling code. Comparisons across wards are descriptive. Road widening and changes in census coverage also complicate comparisons over time.
 
-## Identification
+## Comparing border sites
 
-**Ward groups from road geometry.** Routes are traced from OpenStreetMap roads between each gate and the NH41 junction at Parwanipur. A ward is on a route when at least 5 points of the sampled route line fall inside it. A 250 m buffer rule is the sensitivity check. Census totals for some wards had been viewed before the grouping was fixed, so results are also reported under rules that use distance alone. Dated route lines and the sampling code are being documented for release.
+Daily Black Marble observations date changes in terminal-area lighting. Establishing the timing of freight operations requires administrative records. Monthly VIIRS observations compare surrounding areas with other crossings and inland towns, and Open Buildings tracks physical structures. Each gateway has its own terminal location, operating dates and overlapping investments. For example, road widening on the Bhairahawa–Sunauli approach matters when choosing a comparison period. [NASA Black Marble](https://doi.org/10.5067/VIIRS/VNP46A2.002) · [Bhairahawa highway chronology](https://kathmandupost.com/money/2022/08/25/clamour-grows-for-completion-of-butwal-belahiya-trade-highway)
 
-**Baseline before freight moved.** The 2018 census round (reference date 14 April 2018) was enumerated within days of the inauguration, before most freight moved to the new terminal.
+## Production networks
 
-**Inference with few units.** The ward comparison uses exact permutation over all sets of wards of the same size and leave-one-ward-out checks. The light comparison uses synthetic difference-in-differences, a demeaned synthetic control (Ferman and Pinto 2021) and placebo-in-space confidence sets.
+A separate input-output exercise uses Nepal’s domestic and imported inputs to trace how an assumed reduction in import costs could reach producers and final users. These sectoral calculations are conditional on the assumed cost change. [ADB input-output data](https://kidb.adb.org/globalization/current)
 
-**Measurement.** Light enters as a measurement object for timing and facility lighting. Economic outcomes come from the census and from building counts.
+## Related research
 
-## Threats
-
-| Threat | Response |
-|---|---|
-| Facility lighting inside the catchment | Terminal core and surrounding rings estimated separately, terminal coordinates verified |
-| Municipal LED streetlight programme, 2021 to 2022 | Dated from local records, windows reported separately |
-| Main Road widening and demolitions, July 2025 and April to September 2026, overlapping census fieldwork | Demolition-adjusted census comparison planned |
-| Staged freight adoption | Windows before and after majority adoption |
-| Provincial capital designation at Biratnagar, 2019 | Terminal and town centre dated separately |
-| Preliminary second-round census figures (enumerated 2026) | Reported as preliminary, to be updated with final tables |
-| Calibrated incidence | Scenario grid over uptake, days saved and value of time, with a zero-saving case |
-
-## References
-
-Arkhangelsky, D., Athey, S., Hirshberg, D. A., Imbens, G. W. and Wager, S. (2021). Synthetic difference-in-differences. *American Economic Review* 111(12), 4088 to 4118.
-
-Djankov, S., Freund, C. and Pham, C. S. (2010). Trading on time. *Review of Economics and Statistics* 92(1), 166 to 173.
-
-Ferman, B. and Pinto, C. (2021). Synthetic controls with imperfect pretreatment fit. *Quantitative Economics* 12(4), 1197 to 1221.
-
-Firpo, S. and Possebom, V. (2018). Synthetic control method. Inference, sensitivity analysis and confidence sets. *Journal of Causal Inference* 6(2).
-
-Hummels, D. L. and Schaur, G. (2013). Time as a trade barrier. *American Economic Review* 103(7), 2935 to 2959.
-
-Marteau, J.-F., Arvis, J.-F. and Raballand, G. (2007). *The cost of being landlocked. Logistics costs and supply chain reliability*. World Bank.
-
-Redding, S. J. and Turner, M. A. (2015). Transportation costs and the spatial organization of economic activity. In *Handbook of Regional and Urban Economics*, Vol. 5, 1339 to 1398.
+Limão and Venables (2001) examine how transit infrastructure affects the trade costs of landlocked economies. Eberhard-Ruiz and Moradi (2019) use night lights to study East African border towns after regional market integration. The Birgunj comparison follows workplace activity inside an existing gateway where freight facilities changed location. [Limão and Venables, *World Bank Economic Review*](https://doi.org/10.1093/wber/15.3.451) · [Eberhard-Ruiz and Moradi, *Journal of Development Economics*](https://doi.org/10.1016/j.jdeveco.2019.06.005)

@@ -1,5 +1,7 @@
 # restricted or large inputs
 data/external/
+/data/derived/T10*.csv
+/data/derived/birgunj_grid500m_ward_weights.csv
 __pycache__/
 *.pyc
 .DS_Store

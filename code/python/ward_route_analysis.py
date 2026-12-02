@@ -1,5 +1,10 @@
-"""Birgunj ward analysis: census establishments and persons engaged (2075 vs 2082) and
-Open Buildings counts (2016, 2017, 2018, 2023) by pre-specified route group (2 Dec 2026).
+"""Compare establishment, workforce and estimated building counts across Birgunj wards.
+
+The analysis reads the saved route classification. Census outcomes are changes between
+the 2075 and preliminary 2082 rounds. Building growth is compared in annual log units
+because the 2016–2018 and 2018–2023 intervals have different lengths. The 2018 building
+observation falls after the terminal opening. Subset ranks describe the geography of
+the observed changes. Ward groups were determined by roads.
 
 Usage (from the repository root):
   python3 code/python/ward_route_analysis.py data/derived <open_buildings_grid500m_csv> <census_ward_csv>
@@ -41,7 +46,9 @@ c = cen.pivot_table(index='ward', columns='census', values=['establishments', 'p
 c.columns = [f'{a[:3]}_{b[:4]}' for a, b in c.columns]; c.index = c.index.astype(int)
 d = cls.set_index('ward')[['route_primary', 'route_buffer250', 'area_km2', 'dist_icp_km', 'dist_oldgate_km']].join(c).join(wy[[2016, 2017, 2018, 2023]])
 d['dlog_est'] = np.log(d.est_2082 / d.est_2075); d['dlog_per'] = np.log(d.per_2082 / d.per_2075)
-d['g_pre'] = np.log(d[2018] / d[2016]); d['g_post'] = np.log(d[2023] / d[2018]); d['accel'] = d.g_post - d.g_pre
+d['annual_log_growth_2016_2018'] = np.log(d[2018] / d[2016]) / (2018 - 2016)
+d['annual_log_growth_2018_2023'] = np.log(d[2023] / d[2018]) / (2023 - 2018)
+d['change_in_annual_log_growth'] = d['annual_log_growth_2018_2023'] - d['annual_log_growth_2016_2018']
 d.reset_index().to_csv(f'{RES}/T10a_birgunj_ward_panel_census_buildings.csv', index=False)
 
 
@@ -56,6 +63,8 @@ def grp_table(col):
     for y in (2016, 2018, 2023): o[f'bld_{y}'] = t[y]
     o['bld_add_16_18'] = t[2018] - t[2016]; o['bld_add_18_23'] = t[2023] - t[2018]
     o['bld_g%_16_18'] = 100 * (t[2018] / t[2016] - 1); o['bld_g%_18_23'] = 100 * (t[2023] / t[2018] - 1)
+    for start, end in [(2016, 2018), (2018, 2023)]:
+        o[f'bld_annual_growth_pct_{start}_{end}'] = 100 * ((t[end] / t[start]) ** (1 / (end - start)) - 1)
     o['bld_sh18'] = 100 * t[2018] / T[2018]; o['bld_sh23'] = 100 * t[2023] / T[2023]
     return o.round(2)
 
@@ -66,19 +75,34 @@ pd.concat({'primary': grp_table('route_primary'), 'buffer250': grp_table('route_
 def ols(y, X, names):
     X = np.c_[np.ones(len(y)), X]; b = np.linalg.lstsq(X, y, rcond=None)[0]; e = y - X @ b; n, k = X.shape
     iv = np.linalg.inv(X.T @ X); V = iv @ (X.T * e ** 2) @ X @ iv * n / (n - k)  # HC1
-    return pd.DataFrame({'b': b, 'se': np.sqrt(np.diag(V))}, index=['const'] + names)
+    table = pd.DataFrame({'b': b, 'se': np.sqrt(np.diag(V))}, index=['const'] + names)
+    # The two route coefficients each compare with the shared other/both reference.
+    contrast = np.array([0, 1, -1, 0])
+    table.loc['new_minus_old'] = [contrast @ b, np.sqrt(contrast @ V @ contrast)]
+    return table
 
 
 rows = []
-for y in ['dlog_est', 'dlog_per', 'accel']:
+for y in ['dlog_est', 'dlog_per', 'change_in_annual_log_growth']:
     r = ols(d[y].values, np.c_[(d.route_primary == 'new').astype(float), (d.route_primary == 'old').astype(float), np.log(d.dist_oldgate_km)], ['new', 'old', 'log_dist_oldgate'])
     r['outcome'] = y; rows.append(r)
-pd.concat(rows).round(3).reset_index().rename(columns={'index': 'term'}).to_csv(f'{RES}/T10c_ward_regressions_route_distance.csv', index=False)
+pd.concat(rows).reset_index().rename(columns={'index': 'term'}).to_csv(f'{RES}/T10c_ward_regressions_route_distance.csv', index=False)
 
-# Exact permutation over all 5-ward sets for the new-route share change
-idx = {w: i for i, w in enumerate(d.index)}; new = [17, 20, 22, 24, 25]
-for v, a, b in [('est', 'est_2075', 'est_2082'), ('per', 'per_2075', 'per_2082')]:
-    ds = (100 * (d[b] / d[b].sum() - d[a] / d[a].sum())).values
-    obs = ds[[idx[w] for w in new]].sum()
-    allc = np.array([ds[list(c)].sum() for c in itertools.combinations(range(len(ds)), 5)])
-    print(v, 'new-route share change (pp)', round(obs, 2), 'permutation p', round((allc >= obs).mean(), 3))
+# Compare the observed group with every equally sized subset of Birgunj wards.
+new_route = d.route_primary.eq('new').to_numpy()
+group_size = int(new_route.sum())
+subsets = np.array(list(itertools.combinations(range(len(d)), group_size)))
+
+for outcome, first, last in [('establishments', 'est_2075', 'est_2082'),
+                             ('persons engaged', 'per_2075', 'per_2082')]:
+    share_change = 100 * (d[last] / d[last].sum() - d[first] / d[first].sum()).to_numpy()
+    observed = share_change[new_route].sum()
+    subset_sums = share_change[subsets].sum(axis=1)
+    print(outcome, 'new-route share change (pp)', round(observed, 2),
+          'descriptive upper-tail rank', round((subset_sums >= observed).mean(), 3))
+
+growth_change = d['change_in_annual_log_growth'].to_numpy()
+observed = growth_change[new_route].mean()
+subset_means = growth_change[subsets].mean(axis=1)
+print('Buildings, mean ward change in annual log growth', round(observed, 5),
+      'descriptive upper-tail rank', round((subset_means >= observed).mean(), 3))

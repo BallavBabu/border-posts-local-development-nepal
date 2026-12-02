@@ -1,7 +1,7 @@
 site,role,lon,lat
-birgunj,gateway_icp_2018,84.849889,27.020028
-biratnagar,gateway_icp_2020,87.26666,26.40333
-nepalgunj,gateway_icp_2024,81.604611,28.026806
+birgunj_icp,gateway_icp_2018,84.842770,27.016610
+biratnagar_icp,gateway_icp_2020,87.269664,26.383974
+nepalgunj_icp,gateway_icp_2024,81.590536,28.026557
 bhairahawa,gateway_other,83.467592,27.476633
 kakarbhitta,gateway_other,88.1575,26.64555
 gaur,minor_crossing,85.27492,26.7661
