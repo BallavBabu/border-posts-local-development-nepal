@@ -15,7 +15,7 @@ Evaluations of a single facility usually measure outcomes in a radius around the
 
 ## Identification
 
-**Ward groups fixed before outcomes.** Routes are traced from OpenStreetMap roads between each gate and the NH41 junction at Parwanipur. A ward is on a route when at least 5 route points sampled about 200 m apart fall inside it. A 250 m buffer rule is the sensitivity check.
+**Ward groups from road geometry.** Routes are traced from OpenStreetMap roads between each gate and the NH41 junction at Parwanipur. A ward is on a route when at least 5 points of the sampled route line fall inside it. A 250 m buffer rule is the sensitivity check. Census totals for some wards had been viewed before the grouping was fixed, so results are also reported under rules that use distance alone. Dated route lines and the sampling code are being documented for release.
 
 **Baseline before freight moved.** The 2018 census round was enumerated within days of the inauguration, before most freight moved to the new terminal.
 
