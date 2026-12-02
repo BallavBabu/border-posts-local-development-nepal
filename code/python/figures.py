@@ -154,7 +154,7 @@ def fig0():
     leg = legend_under(fig, [ax], h, ncol=3, cx=_centre(ax)[0], scatterpoints=1)
     note_under(fig, leg, 0.02,
                'Note: Data by site type. Every site shown has monthly VIIRS radiance in five distance rings, 2014 to 2026. The five main gateways have daily Black Marble\n'
-               'radiance around each opening. Birgunj also has ward census counts (2018, 2025) and a 500 m building grid (2016 to 2023).\n'
+               'radiance around each opening. Birgunj also has ward census counts (2018, 2026) and a 500 m building grid (2016 to 2023).\n'
                'Source: Boundary from geoBoundaries (Runfola et al. 2020, CC BY 4.0). Site coordinates from OpenStreetMap and verified terminal locations.')
     save(fig, 'fig0_study_sites_nepal.png')
 
@@ -246,8 +246,8 @@ def fig3():
          for g in ['new', 'old', 'both', 'other']]
     leg = legend_under(fig, list(axs), h, ncol=4)
     note_under(fig, leg, 0.02,
-               'Note: Each point is one of 32 wards. Marker area scales with the 2075 count. Census years are Bikram Sambat (2075 = 2018, 2082 = 2025);\n'
-               'the 2082 round is preliminary. Source: National Statistics Office, National Economic Census, Parsa district ward tables (Table 5).')
+               'Note: Each point is one of 32 wards. Marker area scales with the 2075 count. Rounds 2075 and 2082 (Bikram Sambat) were enumerated in\n'
+               'April to June 2018 and 2026; the second round is preliminary. Source: National Statistics Office, National Economic Census, Parsa district ward tables (Table 5).')
     save(fig, 'fig3_ward_growth_by_distance.png')
 
 
