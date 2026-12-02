@@ -27,4 +27,4 @@ Customs transaction records and administrative freight data used elsewhere in th
 
 ## Conventions
 
-Census rounds use Bikram Sambat years. Round 2075 was enumerated in 2018 and round 2082 in 2025. Radiance is in nW cm⁻² sr⁻¹. Distance rings are clipped to Nepal's boundary.
+Census rounds carry Bikram Sambat labels. Round 2075 was enumerated from 14 April to 14 June 2018. Round 2082 was enumerated from April to June 2026, and its district tables are preliminary. Radiance is in nW cm⁻² sr⁻¹. Distance rings are clipped to Nepal's boundary.
